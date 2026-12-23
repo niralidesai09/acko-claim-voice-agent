@@ -103,7 +103,8 @@ $("call").onclick = async () => {
   let failed = false;
   $("lines").replaceChildren(); $("call").disabled = true; say("Connecting...");
   try {
-    call = new BolnaWebCall({ publicKey: cfg.publicKey, agentId: cfg.agentId, transcript: "final" });
+    call = new BolnaWebCall({ publicKey: cfg.publicKey, agentId: cfg.agentId, transcript: "final",
+      userData: { timezone: "Asia/Kolkata" } }); // without this Bolna uses Los Angeles time and "yesterday" is a day off
     call.on("transcript", draw);
     call.on("call-start", () => {
       live = true; $("call").disabled = false; $("call").textContent = "End call";
