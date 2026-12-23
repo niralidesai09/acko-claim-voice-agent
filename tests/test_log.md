@@ -141,7 +141,7 @@ Latency in call 11: model 472 to 832 ms, then voice 85 to 112 ms. Lookup calls 5
 
 | Call | Execution | Length | Cost | Result | What happened |
 |---|---|---|---|---|---|
-| 13 | d37e7a2f | 1m 35s | $0.110 | FAIL | Filed on a "hmm". |
+| 13 | d37e7a2f | 1m 35s | $0.110 | FAIL | Took a "hmm" as a yes and filed CLM-5625, then filed CLM-5548 on the clear yes. Claim number not heard. Language changes, wrong date of birth and hanging up all worked. |
 
 What worked:
 - The hand-in line is fixed. She said only "Sure." or "जी।" and carried on, across five language changes.

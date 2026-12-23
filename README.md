@@ -53,6 +53,8 @@ There is no real call transfer. Asha gives the reason, says she is transferring 
 
 ## Known limits
 
+- In the last voice call she took a "hmm" as a yes and filed a claim. The rule is tighter now, but not retested by voice.
+- If a caller speaks while a claim is being filed, Bolna can drop the result and a second claim can be filed. The full fix belongs in the claim API, which should reject repeats.
 - The handoff does not reach a person.
 - A loud voice right beside the phone can still be picked up.
 - Many of the chat tests were run on an earlier version of the script. The log says which.
