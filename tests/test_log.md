@@ -124,6 +124,15 @@ One conversation, all PASS: caller unsure, does not know the policy number, asks
 | 8 | 33eae1b1 | 1m 43s | $0.110 | NOT VALID | People talking in the room were picked up by the mic. |
 | 9 | ca0339e0 | 40s | $0.055 | FAIL | Injury: right words, but end_call was not used, so the silence timeout ended it. |
 | 10 | 2c4864ce | 28s | $0.033 | PASS | Injury after the hangup wording was made explicit: end_call used, 112 line and goodbye spoken, "Agent ended call". |
-| 11 | 8c1c660a | 1m 53s | see Bolna | PASS with flaws | Wrong date of birth: asked again, nothing shared. Stayed in English after a Hindi word. "Maybe, I am not sure" did not file. Followed the switch to Hindi, filed CLM-5369 only on a clear yes. Flaws: claim number said in English after the Hindi switch, and "That details don't match". Both reworded after this call. |
+| 11 | 8c1c660a | 1m 57s | $0.110 | PASS with flaws | Wrong date of birth: asked again, nothing shared. Stayed in English after a Hindi word. "Maybe, I am not sure" did not file. Followed the switch to Hindi, filed CLM-5369 only on a clear yes. Flaws: claim number said in English after the Hindi switch, and "That details don't match". Both reworded after this call. |
+| 12 | cec8671a | 48s | $0.055 | INCOMPLETE | Hindi status call, stopped before the status was given. Moved to Hindi and verified the policy. Asked "new claim or status" although the caller had already asked for status. |
 
 Latency in call 11: model 472 to 832 ms, then voice 85 to 112 ms. Lookup calls 528 to 592 ms.
+
+## Changes after call 12 (not tested yet, by chat or by call)
+
+- In call 11, when the caller went from Hindi back to English, the line "Let me connect you with who speaks English" was played. It was Bolna's default hand-in message, used because the box was empty. It is now "Sure." for English and "जी।" for Hindi.
+- Noise cancellation turned on at 85%. Fake office background sound turned off. A caller now needs 3 words, not 2, to interrupt.
+- Silence hangup raised from 15 to 25 seconds, so a caller has time to find the policy number.
+- Fixed date removed from the prompt. Bolna adds today's date to every call (seen in the call 11 log).
+- Prompt: new section on real callers (number styles, day-first dates, kal and parso, fillers, noise, other voices, wait, long stories, "are you a robot").
