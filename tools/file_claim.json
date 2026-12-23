@@ -11,7 +11,7 @@
       },
       "incident_date": {
         "type": "string",
-        "description": "Date of the incident in YYYY-MM-DD format, not in the future."
+        "description": "Date of the incident in YYYY-MM-DD format, not in the future. Take the year from today's date in your notes, so in December 2026 the 21st is 2026-12-21. Never send an earlier year unless the caller said that year."
       },
       "damage_type": {
         "type": "string",

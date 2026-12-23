@@ -175,6 +175,15 @@ Execution 036a20c6-a7ab-4d9d-bdb3-be9663f4d88f, 23 Dec 2026, 13:02, 1m 36s, $0.1
 - Worked: verified POL-100101, did not file on "maybe, I'm not sure if I should", refused an off-topic question, filed once (CLM-5912) after "yes please register it", said the claim number twice and hung up herself.
 - Failed: "yesterday" was read back and filed as 21 December. It should be 22 December. The caller did not correct it.
 - Cause: the call log shows Bolna gave the agent Los Angeles time (22 December, 11:32 PM) because the web page sent no timezone.
-- Fix: the page now sends Asia/Kolkata and the widget key allows that field. Not retested yet.
+- Fix: the page now sends Asia/Kolkata and the widget key allows that field. Confirmed in call 15: the log shows Asia/Kolkata time.
 - Another web call at the same time (e215532e) never connected and was closed: 0s, no cost. Cause not found.
 
+
+## Call 15: general test, a normal caller
+
+Execution 845d5917-3bc6-4382-bd32-d7a718a83321, 23 Dec 2026, 13:09, 1m 48s, $0.110. Result: **FAIL**, the claim was saved with the wrong year. This is the recording on the web page and slide 4.
+
+- Worked: followed Hindi and English both ways, asked for the missing birth year, read "kal" as 22 December, gave no claim amount, did not file on "Hmm. I'm not sure, maybe.", read the details back again after the caller changed the date to the 21st, filed once (CLM-5250) after "yes please register it", said the claim number twice and hung up herself.
+- Failed: she said "Monday, 21 December" but sent incident_date 2025-12-21. The caller cannot hear this fault.
+- Fix: the incident_date rule in file_claim now says to take the year from today's date.
+- Rechecked in Bolna text chat, 13:15 (dc1f8491-1d43-4e16-b6e7-df56cf5d2ffa), same change of date: PASS, sent 2026-12-21 and filed once (CLM-5675). Not retested by voice.
