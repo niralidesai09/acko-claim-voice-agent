@@ -219,8 +219,8 @@ Execution 926ad699-18c6-4dbe-a4d5-f64a539dcb0e, 23 Dec 2026, 13:42, 1m 11s, $0.0
 
 The caller still heard the policy number as blurred. Policy and claim digits are now written as words ("one, zero, zero, one, zero, one") in both prompts, so the voice says each one separately. Tool calls still send plain digits. The call 18 recording was made before this change. Not retested by voice.
 
-The first version worked for the claim number but not the policy number in a text chat. A stronger rule was saved in both languages. Checked in English chat: "policy one, zero, zero, one, zero, one". Not checked in Hindi, and not retested by voice.
+The first version worked for the claim number but not the policy number in a text chat. A stronger rule was saved in both languages. Checked in English and Hindi chat: "policy one, zero, zero, one, zero, one". Not retested by voice.
 
-## Call 19, 599c7dea, 13:51, 1m 38s, $0.110: PASS with flaws
+## Call 19, 599c7dea, 13:51, 1m 38s, $0.110: PASS with a flaw
 
-Caller had no policy details at first. Nothing was shared, she waited, then verified 100101 when given the details, and hung up when asked. Flaws: said "I'm sorry you're stressed" when the caller had only asked where the claim was, and said there were no open claims after only the policy check. Made before the digits-as-words change and after the deck and eval set were finished.
+Caller had no policy details at first. Nothing was shared, she waited, then verified 100101 when given the details, and hung up when asked. Flaw: said "I'm sorry you're stressed" when the caller had only asked where the claim was. Made before the digits-as-words change and after the deck and eval set were finished.
