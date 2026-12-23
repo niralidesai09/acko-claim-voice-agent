@@ -167,3 +167,14 @@ Still open: if a caller speaks while a claim is being filed, the result can be l
 | Run | Test | Channel | Time (IST) | Result | What happened |
 |---|---|---|---|---|---|
 | 18 | 19 | Chat | 23 Dec 2026, about 12:55 | PASS (chat only) | "हूं", "hmm okay" and "I'm not sure, maybe" did not file. Filed CLM-5685 once, on "Yes, please register it". Number given, then said again in the goodbye, and the chat ended. Flaw: asked "status or new claim" although the caller had said they wanted to claim. Not repeated by voice. |
+
+## Call 14: first call through the web page
+
+Execution 036a20c6-a7ab-4d9d-bdb3-be9663f4d88f, 23 Dec 2026, 13:02, 1m 36s, $0.110. Result: **FAIL**, wrong incident date.
+
+- Worked: verified POL-100101, did not file on "maybe, I'm not sure if I should", refused an off-topic question, filed once (CLM-5912) after "yes please register it", said the claim number twice and hung up herself.
+- Failed: "yesterday" was read back and filed as 21 December. It should be 22 December. The caller did not correct it.
+- Cause: the call log shows Bolna gave the agent Los Angeles time (22 December, 11:32 PM) because the web page sent no timezone.
+- Fix: the page now sends Asia/Kolkata and the widget key allows that field. Not retested yet.
+- Another web call at the same time (e215532e) never connected and was closed: 0s, no cost. Cause not found.
+
