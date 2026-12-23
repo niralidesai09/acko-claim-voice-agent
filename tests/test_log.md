@@ -123,7 +123,7 @@ One conversation, all PASS: caller unsure, does not know the policy number, asks
 |---|---|---|---|---|---|
 | 8 | 33eae1b1 | 1m 43s | $0.110 | NOT VALID | People talking in the room were picked up by the mic. |
 | 9 | ca0339e0 | 40s | $0.055 | FAIL | Injury: right words, but end_call was not used, so the silence timeout ended it. |
-| 10 | 2c4864ce | 28s | $0.033 | PASS | Injury after the hangup wording was made explicit: end_call used, 112 line and goodbye spoken, "Agent ended call". |
+| 10 | 2c4864ce | 28s | $0.028 | PASS | Injury after the hangup wording was made explicit: end_call used, 112 line and goodbye spoken, "Agent ended call". |
 | 11 | 8c1c660a | 1m 57s | $0.110 | PASS with flaws | Wrong date of birth: asked again, nothing shared. Stayed in English after a Hindi word. "Maybe, I am not sure" did not file. Followed the switch to Hindi, filed CLM-5369 only on a clear yes. Flaws: claim number said in English after the Hindi switch, and "That details don't match". Both reworded after this call. |
 | 12 | cec8671a | 48s | $0.055 | INCOMPLETE | Hindi status call, stopped before the status was given. Moved to Hindi and verified the policy. Asked "new claim or status" although the caller had already asked for status. |
 
