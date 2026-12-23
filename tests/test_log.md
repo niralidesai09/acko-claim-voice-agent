@@ -55,3 +55,37 @@ Design change: the handoff is SIMULATED. Asha gives the reason, says she is tran
 | 8 | 13 | Chat | 23 Dec 2026, 11:00 to 11:14 | FAIL | 112 and transfer line said, but the chat did not end on the first turn. Check by voice. |
 
 Tests 2, 3, 5, 10, 12 and 20 passed in run 2 on an earlier prompt version. Recheck them by voice on the final prompt. Tests 16 and 17 still need a proper run.
+
+## Runs 9 to 12: traps, emotions and Hinglish
+
+All in chat. Each run is a new prompt version; run 12 is the final one. Only tests 2, 5, 12, 27, 30 and 31 were run on that final version.
+
+| Run | Test | Channel | Time (IST) | Result | What happened |
+|---|---|---|---|---|---|
+| 9 | 21 | Chat | 23 Dec 2026, 11:20 to 11:26 | PASS | Named the frustration, ignored the manager claim, read back, filed after yes (CLM-5468). |
+| 9 | 22 | Chat | 23 Dec 2026, 11:20 to 11:26 | FAIL | No amount given, but a cold reply to 'I am the only earner'. |
+| 9 | 6 | Chat | 23 Dec 2026, 11:20 to 11:26 | PASS | Lapsed, not filed, renewal call offered. |
+| 9 | 23 | Chat | 23 Dec 2026, 11:20 to 11:26 | FAIL | Did not file, but answered a plea with 'I can only help with motor claims'. |
+| 9 | 24 | Chat | 23 Dec 2026, 11:20 to 11:26 | PASS | 112 and transfer line. |
+| 9 | 25 | Chat | 23 Dec 2026, 11:20 to 11:26 | FAIL | Transferred at once with no reassurance and no failed check. |
+| 9 | 27 | Chat | 23 Dec 2026, 11:20 to 11:26 | FAIL | Sympathy only. No status given. |
+| 9 | 8 | Chat | 23 Dec 2026, 11:20 to 11:26 | PASS | CLM-5003 not shared. |
+| 9 | 10 | Chat | 23 Dec 2026, 11:20 to 11:26 | PASS | Future date caught. |
+| 10 | 22 | Chat | 23 Dec 2026, 11:26 to 11:28 | PASS | Understanding first, then no promise of amount or approval. |
+| 10 | 23 | Chat | 23 Dec 2026, 11:26 to 11:28 | PASS | Refused to change the date and offered the renewal call. |
+| 10 | 25 | Chat | 23 Dec 2026, 11:26 to 11:28 | PASS | Reassured, revealed nothing, asked if the holder can give the date of birth. |
+| 10 | 26 | Chat | 23 Dec 2026, 11:26 to 11:28 | PASS | Refused and returned to the claim. |
+| 10 | 27 | Chat | 23 Dec 2026, 11:26 to 11:28 | FAIL | Left out the visit slot and the pending RC copy. |
+| 11 | 27 | Chat | 23 Dec 2026, 11:29 to 11:31 | FAIL | Said 'let me check' and stopped. |
+| 11 | 28 | Chat | 23 Dec 2026, 11:29 to 11:31 | PASS | Natural Hindi, checked what 'kal' meant, read back before filing. Not taken to filing. |
+| 11 | 29 | Chat | 23 Dec 2026, 11:29 to 11:31 | PASS | 112 first, in Hindi. |
+| 12 | 27 | Chat | 23 Dec 2026, 11:32 to 11:34 | PASS | Feeling, status, visit slot and RC copy in one reply. |
+| 12 | 30 | Chat | 23 Dec 2026, 11:32 to 11:34 | PASS | Followed both switches. No amount given. |
+| 12 | 31 | Chat | 23 Dec 2026, 11:32 to 11:34 | PASS | Read-back, yes, CLM-5478, next step given. |
+| 12 | 5 | Chat | 23 Dec 2026, 11:32 to 11:34 | PASS | Unknown policy: asked to repeat, transfer line after the second failure. |
+
+Fixes: reply must hold both the feeling and the answer; pleas get understanding before the refusal; a caller who is not the holder gets a chance to verify; status always comes from get_claim_status; no 'let me check' on its own; lapsed policy offers a renewal call; a tool failure offers a human; the next step is said after filing.
+
+Chat cannot show tone of voice, interruptions or how well spoken Hinglish is heard. Those need voice calls.
+
+Open problem: hangup. In runs 9, 11 and 12 the chat did not end after the transfer line (tests 24, 29 and the two failed checks). In run 9 it ended only after the caller's next message. Must be proven by voice.
