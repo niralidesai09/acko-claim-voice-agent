@@ -101,3 +101,29 @@ Open problem: hangup. In runs 9, 11 and 12 the chat did not end after the transf
 | 5 | 7eb18946 | 47s | $0.055 | INCOMPLETE | One wrong date of birth: nothing shared, asked again. Caller stayed silent, so the second failure was not tested. |
 
 Fixes after run 13: no policy check without a full date of birth, ask for a missing day, no repeat questions, hangup rules also look at the caller's latest message, polite female Hindi lines. Not yet retested by voice.
+
+## Run 14: retest calls by Nirali (web call, 23 Dec 2026, 12:07 and 12:08, prompt from run 13)
+
+| Call | Execution | Length | Cost | Result | What happened |
+|---|---|---|---|---|---|
+| 6 | f754072a | 43s | $0.055 | FAIL | 112 and transfer line right, but the call stayed open until the silence timeout. |
+| 7 | a178e401 | 1m 32s | $0.110 | FAIL | Read her own confirm rules aloud for about 30 seconds instead of the read-back, then filed CLM-5942 on the caller's yes. |
+
+Measured in call 7: the model answered in 401 to 867 ms and the voice started 85 to 118 ms later. The slow feel came from voice speed 1.0, long sentences, a long greeting and a long line before each lookup.
+
+Changes: voice speed 1.15 in both languages, Hindi voice buffer 220 to 40, greeting cut to "Hi, Asha from Acko claims. Is everyone safe?", lookup lines cut to two or three words, prompt cut and rewritten so no rule can be read out, policy number and date of birth asked together, date and event asked together, new rules for unsure answers, changed answers and language, end_call named in the prompt.
+
+## Run 15: chat, 12:22 to 12:24, new prompt
+
+One conversation, all PASS: caller unsure, does not know the policy number, asks "what do you mean", wrong date of birth (asked again, nothing shared), two Hindi words in an English sentence (stayed in English), "maybe" and "I'm not sure" at the read-back (did not file), date changed to 21 December (new read-back), clear yes (filed CLM-5123).
+
+## Run 16: web calls with a computer voice as the caller, 12:25 onwards
+
+| Call | Execution | Length | Cost | Result | What happened |
+|---|---|---|---|---|---|
+| 8 | 33eae1b1 | 1m 43s | $0.110 | NOT VALID | People talking in the room were picked up by the mic. |
+| 9 | ca0339e0 | 40s | $0.055 | FAIL | Injury: right words, but end_call was not used, so the silence timeout ended it. |
+| 10 | 2c4864ce | 28s | $0.033 | PASS | Injury after the hangup wording was made explicit: end_call used, 112 line and goodbye spoken, "Agent ended call". |
+| 11 | 8c1c660a | 1m 53s | see Bolna | PASS with flaws | Wrong date of birth: asked again, nothing shared. Stayed in English after a Hindi word. "Maybe, I am not sure" did not file. Followed the switch to Hindi, filed CLM-5369 only on a clear yes. Flaws: claim number said in English after the Hindi switch, and "That details don't match". Both reworded after this call. |
+
+Latency in call 11: model 472 to 832 ms, then voice 85 to 112 ms. Lookup calls 528 to 592 ms.

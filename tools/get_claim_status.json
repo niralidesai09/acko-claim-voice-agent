@@ -1,7 +1,7 @@
 {
   "name": "get_claim_status",
   "description": "Use this when a verified caller asks about an existing claim. Use the claim ID from verify_policy or the one the caller says.",
-  "pre_call_message": "Let me check the status of your claim.",
+  "pre_call_message": "Checking now.",
   "parameters": {
     "type": "object",
     "properties": {
