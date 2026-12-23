@@ -214,3 +214,7 @@ Execution 926ad699-18c6-4dbe-a4d5-f64a539dcb0e, 23 Dec 2026, 13:42, 1m 11s, $0.0
 - CLM-5786 saved with incident_date 2026-12-22 and damage_type collision.
 - Policy digits read with pauses. Claim number said twice. Gave the next step: a surveyor will call within 24 hours. Hung up herself.
 - No language switch happened, so this call does not test the call 17 fault. That is still not fixed.
+
+## Change after call 18: IDs spoken as words
+
+The caller still heard the policy number as blurred. Policy and claim digits are now written as words ("one, zero, zero, one, zero, one") in both prompts, so the voice says each one separately. Tool calls still send plain digits. The call 18 recording was made before this change. Not retested by voice.
