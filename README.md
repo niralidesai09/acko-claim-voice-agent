@@ -68,4 +68,4 @@ Live page: https://niralidesai09.github.io/acko-claim-voice-agent/
 
 `web/index.html` starts a call with Bolna's Web Call SDK and shows the live transcript. The live page is served from the `gh-pages` branch. It uses a public widget key (`pk_...`) that can only start calls, limited to that site, 20 calls a day and 3 minutes a call. The Bolna API key is never used here.
 
-The page also plays test call 15: the full 1 min 48 s, and a 60 second extract cut from the end. Both voices are mixed to one channel; nothing else was edited.
+The page also plays test call 16: the full 1 min 13 s, and a 60 second extract cut from the end. Both voices are mixed to one channel; nothing else was edited.

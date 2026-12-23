@@ -181,7 +181,7 @@ Execution 036a20c6-a7ab-4d9d-bdb3-be9663f4d88f, 23 Dec 2026, 13:02, 1m 36s, $0.1
 
 ## Call 15: general test, a normal caller
 
-Execution 845d5917-3bc6-4382-bd32-d7a718a83321, 23 Dec 2026, 13:09, 1m 48s, $0.110. Result: **FAIL**, the claim was saved with the wrong year. This is the recording on the web page and slide 4.
+Execution 845d5917-3bc6-4382-bd32-d7a718a83321, 23 Dec 2026, 13:09, 1m 48s, $0.110. Result: **FAIL**, the claim was saved with the wrong year.
 
 - Worked: followed Hindi and English both ways, asked for the missing birth year, read "kal" as 22 December, gave no claim amount, did not file on "Hmm. I'm not sure, maybe.", read the details back again after the caller changed the date to the 21st, filed once (CLM-5250) after "yes please register it", said the claim number twice and hung up herself.
 - Failed: she said "Monday, 21 December" but sent incident_date 2025-12-21. The caller cannot hear this fault.
@@ -190,7 +190,7 @@ Execution 845d5917-3bc6-4382-bd32-d7a718a83321, 23 Dec 2026, 13:09, 1m 48s, $0.1
 
 ## Call 16: 60 second recording attempt
 
-Execution 942ffdeb-13df-44d9-991d-96ba3fe29623, 23 Dec 2026, 13:26, 1m 13s, $0.083. Result: **PASS**.
+Execution 942ffdeb-13df-44d9-991d-96ba3fe29623, 23 Dec 2026, 13:26, 1m 13s, $0.083. Result: **PASS**. This is the recording on the web page and slide 4.
 
 - Voice changed before this call: speed 1.15 to 1.0, buffer 40 to 120, stability 0.5 to 0.6.
 - Verified POL-100101, read back 22 December, filed once (CLM-5908) with incident_date 2026-12-22 after "Yes.", said the claim number twice and hung up herself. The year fix from call 15 works by voice.
