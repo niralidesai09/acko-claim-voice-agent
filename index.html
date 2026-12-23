@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Asha: motor claim voice agent (Mesa case study)</title>
+<style>
+:root{--p:#5b2bd9;--ink:#1c1530;--mut:#625b75;--bg:#f7f5fc;--line:#e2dcf1;--red:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif}
+main{max-width:720px;margin:0 auto;padding:40px 20px 56px}
+h1{font-size:clamp(28px,6vw,40px);line-height:1.15;margin:0 0 8px;text-wrap:balance}
+h2{font-size:18px;margin:0 0 12px}
+p{margin:0 0 12px}.mut{color:var(--mut)}
+section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:20px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+button{font:inherit;font-weight:600;border-radius:999px;padding:12px 24px;min-height:48px;cursor:pointer;border:2px solid var(--p);background:var(--p);color:#fff}
+button.quiet{background:#fff;color:var(--p)}
+button.end{background:var(--red);border-color:var(--red)}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible,audio:focus-visible{outline:3px solid #b79cff;outline-offset:3px}
+#status{min-height:24px;margin:14px 0 0;font-weight:600}
+#lines{list-style:none;margin:12px 0 0;padding:0;max-height:320px;overflow:auto}
+#lines li{padding:8px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+#lines b{color:var(--p)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 12px 8px 0;border-top:1px solid var(--line);vertical-align:top}
+th{border-top:0;color:var(--mut);font-weight:600}
+audio{width:100%}
+footer{margin-top:24px;font-size:14px;color:var(--mut)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>Talk to Asha</h1>
+<p class="mut">A voice agent for motor claims. She checks the policy, files a new claim or gives the status of an old one. Speak English, Hindi or both.</p>
+
+<section aria-label="Call">
+  <div class="row">
+    <button id="call">Start call</button>
+    <button id="mute" class="quiet" hidden aria-pressed="false">Mute</button>
+  </div>
+  <p id="status" role="status">Allow the microphone when asked. Headphones and a quiet spot work best.</p>
+  <ul id="lines" aria-label="Live transcript"></ul>
+</section>
+
+<section>
+  <h2>Test callers</h2>
+  <div class="scroll"><table>
+    <tr><th>Say you are</th><th>Policy number</th><th>Date of birth</th><th>Try</th></tr>
+    <tr><td>Suresh Patil</td><td>100101</td><td>22 May 1980</td><td>File a new claim</td></tr>
+    <tr><td>Kavita Sharma</td><td>100102</td><td>3 September 1987</td><td>Ask where your claim is</td></tr>
+    <tr><td>Mohan Das</td><td>100105</td><td>3 March 1969</td><td>Claim on a lapsed policy</td></tr>
+  </table></div>
+  <p class="mut" style="margin:12px 0 0">These people and policies are made up for the case study. Please do not share real personal details.</p>
+</section>
+
+<section id="rec" hidden>
+  <h2>Listen to a real test call</h2>
+  <audio controls preload="metadata" src="recording.mp3"></audio>
+  <p class="mut" id="recnote" style="margin:12px 0 0"></p>
+</section>
+
+<footer>
+  <p>Mesa School case study by Nirali Desai. Mock data. Not affiliated with or endorsed by Acko. The handoff to a person is simulated: Asha says why, then ends the call. Calls are recorded for grading.</p>
+</footer>
+</main>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/bolna-ai/web-call@v3.2.0/dist/bolna-web-call.min.js"></script>
+<script>
+const $ = id => document.getElementById(id), cfg = window.CONFIG || {};
+const say = t => { $("status").textContent = t; };
+const ERR = {
+  microphone_denied: "The microphone is blocked. Allow it in your browser settings, then try again.",
+  at_capacity: "All lines are busy. Please try again in a minute.",
+  connect_failed: "Could not connect. Try again, or try another network."
+};
+let call = null, live = false;
+
+if (cfg.recordingNote) { $("rec").hidden = false; $("recnote").textContent = cfg.recordingNote; }
+
+function draw() {
+  $("lines").replaceChildren(...call.getTranscript().map(l => {
+    const li = document.createElement("li"), b = document.createElement("b");
+    b.textContent = l.role === "user" ? "You: " : "Asha: ";
+    li.append(b, l.text || "");
+    return li;
+  }));
+  $("lines").scrollTop = $("lines").scrollHeight;
+}
+function idle(text) {
+  live = false; $("call").disabled = false;
+  $("call").textContent = "Start call"; $("call").classList.remove("end");
+  $("mute").hidden = true; $("mute").textContent = "Mute"; $("mute").setAttribute("aria-pressed", "false");
+  if (text) say(text);
+}
+$("call").onclick = async () => {
+  if (live) { call.stop(); return; }
+  if (!cfg.publicKey || !window.BolnaWebCall) { say("The call line is not set up yet."); return; }
+  let failed = false;
+  $("lines").replaceChildren(); $("call").disabled = true; say("Connecting...");
+  try {
+    call = new BolnaWebCall({ publicKey: cfg.publicKey, agentId: cfg.agentId, transcript: "final" });
+    call.on("transcript", draw);
+    call.on("call-start", () => {
+      live = true; $("call").disabled = false; $("call").textContent = "End call";
+      $("call").classList.add("end"); $("mute").hidden = false; say("You are on the call. Say hello.");
+    });
+    call.on("error", e => { failed = true; console.error(e.code, e.message); idle(ERR[e.code] || "The call could not start. Please try again."); });
+    call.on("call-end", () => idle(failed ? "" : "Call ended."));
+    await call.start();
+  } catch (e) { if (!failed) idle("The call could not start. Please try again."); }
+};
+$("mute").onclick = () => {
+  const m = !call.isMuted(); call.setMuted(m);
+  $("mute").textContent = m ? "Unmute" : "Mute"; $("mute").setAttribute("aria-pressed", String(m));
+};
+</script>
+</body>
+</html>
