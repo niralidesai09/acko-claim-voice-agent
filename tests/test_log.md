@@ -190,7 +190,7 @@ Execution 845d5917-3bc6-4382-bd32-d7a718a83321, 23 Dec 2026, 13:09, 1m 48s, $0.1
 
 ## Call 16: 60 second recording attempt
 
-Execution 942ffdeb-13df-44d9-991d-96ba3fe29623, 23 Dec 2026, 13:26, 1m 13s, $0.083. Result: **PASS**. This is the recording on the web page and slide 4.
+Execution 942ffdeb-13df-44d9-991d-96ba3fe29623, 23 Dec 2026, 13:26, 1m 13s, $0.083. Result: **PASS**.
 
 - Voice changed before this call: speed 1.15 to 1.0, buffer 40 to 120, stability 0.5 to 0.6.
 - Verified POL-100101, read back 22 December, filed once (CLM-5908) with incident_date 2026-12-22 after "Yes.", said the claim number twice and hung up herself. The year fix from call 15 works by voice.
@@ -205,3 +205,12 @@ Execution 47c5e787-3404-4451-b1ca-e59f2185a1e6, 23 Dec 2026, 13:35, 1m 26s, $0.0
 - The caller said "Yes, please register it." in English. Bolna switched back to English, cancelled the reply in progress, said "Sure." and never asked the model again. The log ends there and the caller hung up.
 - The birth year was also heard as "nineteen eight", so the first check used 1988 and failed. The second check, with 1980, passed.
 - Not fixed. The language switch is a Bolna setting ("requested or auto detected").
+
+## Call 18: the recording
+
+Execution 926ad699-18c6-4dbe-a4d5-f64a539dcb0e, 23 Dec 2026, 13:42, 1m 11s, $0.083. Result: **PASS**. Brief test 1. This is the recording on the web page and slide 4.
+
+- Verified POL-100101 first time, read back all four details, and filed once, only after "Yes, please register the claim."
+- CLM-5786 saved with incident_date 2026-12-22 and damage_type collision.
+- Policy digits read with pauses. Claim number said twice. Gave the next step: a surveyor will call within 24 hours. Hung up herself.
+- No language switch happened, so this call does not test the call 17 fault. That is still not fixed.

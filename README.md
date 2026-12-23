@@ -54,7 +54,7 @@ There is no real call transfer. Asha gives the reason, says she is transferring 
 ## Known limits
 
 - In voice call 13 she took a "hmm" as a yes and filed a claim. The rule is tighter now, but not retested by voice.
-- In voice call 15 she said 21 December but saved the claim with the year 2025. The date rule was fixed and passed in voice call 16.
+- In voice call 15 she said 21 December but saved the claim with the year 2025. The date rule was fixed and passed in voice calls 16 and 18.
 - If a caller speaks while a claim is being filed, Bolna can drop the result and a second claim can be filed. The full fix belongs in the claim API, which should reject repeats.
 - If Bolna changes language at the moment the caller says yes, she can say "Sure." and go silent (voice call 17). No claim is filed. Not fixed.
 - The handoff does not reach a person.
@@ -68,4 +68,4 @@ Live page: https://niralidesai09.github.io/acko-claim-voice-agent/
 
 `web/index.html` starts a call with Bolna's Web Call SDK and shows the live transcript. The live page is served from the `gh-pages` branch. It uses a public widget key (`pk_...`) that can only start calls, limited to that site, 20 calls a day and 3 minutes a call. The Bolna API key is never used here.
 
-The page also plays test call 16: the full 1 min 13 s, and a 60 second extract cut from the end. Both voices are mixed to one channel; nothing else was edited.
+The page also plays test call 18: the full 1 min 10 s, and an extract of the last 59 seconds. Both voices are mixed to one channel; nothing else was edited.
