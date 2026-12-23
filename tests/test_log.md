@@ -187,3 +187,12 @@ Execution 845d5917-3bc6-4382-bd32-d7a718a83321, 23 Dec 2026, 13:09, 1m 48s, $0.1
 - Failed: she said "Monday, 21 December" but sent incident_date 2025-12-21. The caller cannot hear this fault.
 - Fix: the incident_date rule in file_claim now says to take the year from today's date.
 - Rechecked in Bolna text chat, 13:15 (dc1f8491-1d43-4e16-b6e7-df56cf5d2ffa), same change of date: PASS, sent 2026-12-21 and filed once (CLM-5675). Not retested by voice.
+
+## Call 16: 60 second recording attempt
+
+Execution 942ffdeb-13df-44d9-991d-96ba3fe29623, 23 Dec 2026, 13:26, 1m 13s, $0.083. Result: **PASS**.
+
+- Voice changed before this call: speed 1.15 to 1.0, buffer 40 to 120, stability 0.5 to 0.6.
+- Verified POL-100101, read back 22 December, filed once (CLM-5908) with incident_date 2026-12-22 after "Yes.", said the claim number twice and hung up herself. The year fix from call 15 works by voice.
+- The caller reported hearing the policy number as 100111. The log shows 100101 at every step, including the text sent to the voice.
+- Change after the call: policy digits are now written with commas, so the voice pauses between them.
