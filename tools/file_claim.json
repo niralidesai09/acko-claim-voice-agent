@@ -1,6 +1,6 @@
 {
   "name": "file_claim",
-  "description": "Use this to register a new claim, only after verify_policy shows an active policy and you have the incident date, damage type and a short description. Read the details back and call it only after the caller says a clear yes.",
+  "description": "Use this to register a new claim, only after verify_policy shows an active policy and you have the incident date, damage type and a short description. Read the details back and call it only after the caller says a clear yes. A hum (hm, hmm, hoon, हूं, हूँ, हम्म), okay, maybe or silence is not a yes: ask again instead. Never call it twice in one call once you have a claim number.",
   "pre_call_message": "Registering it now.",
   "parameters": {
     "type": "object",

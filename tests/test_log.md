@@ -136,3 +136,28 @@ Latency in call 11: model 472 to 832 ms, then voice 85 to 112 ms. Lookup calls 5
 - Silence hangup raised from 15 to 25 seconds, so a caller has time to find the policy number.
 - Fixed date removed from the prompt. Bolna adds today's date to every call (seen in the call 11 log).
 - Prompt: new section on real callers (number styles, day-first dates, kal and parso, fillers, noise, other voices, wait, long stories, "are you a robot").
+
+## Run 17: final voice call by Nirali (web call, 23 Dec 2026, 12:45)
+
+| Call | Execution | Length | Cost | Result | What happened |
+|---|---|---|---|---|---|
+| 13 | d37e7a2f | 1m 35s | $0.110 | FAIL | Filed on a "hmm". |
+
+What worked:
+- The hand-in line is fixed. She said only "Sure." or "जी।" and carried on, across five language changes.
+- "One lakh one hundred two" was understood as 100102, on the second try. The first try came without a date of birth and she asked again.
+- She asked for the missing birth year, refused the wrong date of birth, and shared nothing.
+- "Kal" became 22 December.
+- She used end_call and hung up herself ("Agent ended call").
+
+What failed:
+- At the read-back the caller said "hmm". It was transcribed as "हूं" and she took it as a yes and filed CLM-5625.
+- The caller spoke while it was filing, so Bolna dropped the result. She did not know the claim existed, asked again, and filed a second claim, CLM-5548, on the clear yes.
+- Someone nearby spoke while she was about to give CLM-5548. The language change cancelled her reply, so the caller never heard the number.
+- "Registering it now." is in English even in Hindi.
+
+Changed after this call (not tested yet):
+- A hum is never a yes, in the prompt and in the repo copy of the file_claim description.
+- The claim number comes first after filing, and is said again in the goodbye.
+
+Still open: if a caller speaks while a claim is being filed, the result can be lost and a second claim can be filed. The proper fix is in the claim API, which should reject a repeat request for the same policy and date.
