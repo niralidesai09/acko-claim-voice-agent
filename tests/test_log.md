@@ -89,3 +89,15 @@ Fixes: reply must hold both the feeling and the answer; pleas get understanding 
 Chat cannot show tone of voice, interruptions or how well spoken Hinglish is heard. Those need voice calls.
 
 Open problem: hangup. In runs 9, 11 and 12 the chat did not end after the transfer line (tests 24, 29 and the two failed checks). In run 9 it ended only after the caller's next message. Must be proven by voice.
+
+## Run 13: first voice calls (web call, 23 Dec 2026, 11:56 to 12:03, prompt from run 12)
+
+| Call | Execution | Length | Cost | Result | What happened |
+|---|---|---|---|---|---|
+| 1 | e1a2828f | 1m 6s | $0.083 | FAIL | Checked the policy before asking the date of birth. The day was lost in "22 May 1980" and she did not ask for it, so a real holder was transferred. No reply to the caller's anger. Hung up by herself. |
+| 2 | 3e768bfd | 2m 6s | $0.138 | PASS with flaws | Read-back, yes, filed (CLM-5527), next step given. Asked again for the claim type and date the caller had already given. |
+| 3 | ccd4eeae | 1m 17s | $0.083 | PASS with flaws | Status, slot and RC copy right. Switched to Hindi, no amount, handed over and hung up. Used the male form in the Hindi transfer line. |
+| 4 | 545927ee | 41s | $0.055 | FAIL | 112 and transfer line right, but the call stayed open until the silence timeout. |
+| 5 | 7eb18946 | 47s | $0.055 | INCOMPLETE | One wrong date of birth: nothing shared, asked again. Caller stayed silent, so the second failure was not tested. |
+
+Fixes after run 13: no policy check without a full date of birth, ask for a missing day, no repeat questions, hangup rules also look at the caller's latest message, polite female Hindi lines. Not yet retested by voice.
