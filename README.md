@@ -54,8 +54,9 @@ There is no real call transfer. Asha gives the reason, says she is transferring 
 ## Known limits
 
 - In voice call 13 she took a "hmm" as a yes and filed a claim. The rule is tighter now, but not retested by voice.
-- In voice call 15 she said 21 December but saved the claim with the year 2025. The date rule is fixed and passed in chat, but not retested by voice.
+- In voice call 15 she said 21 December but saved the claim with the year 2025. The date rule was fixed and passed in voice call 16.
 - If a caller speaks while a claim is being filed, Bolna can drop the result and a second claim can be filed. The full fix belongs in the claim API, which should reject repeats.
+- If Bolna changes language at the moment the caller says yes, she can say "Sure." and go silent (voice call 17). No claim is filed. Not fixed.
 - The handoff does not reach a person.
 - A loud voice right beside the phone can still be picked up.
 - Many of the chat tests were run on an earlier version of the script. The log says which.

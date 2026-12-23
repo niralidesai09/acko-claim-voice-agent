@@ -196,3 +196,12 @@ Execution 942ffdeb-13df-44d9-991d-96ba3fe29623, 23 Dec 2026, 13:26, 1m 13s, $0.0
 - Verified POL-100101, read back 22 December, filed once (CLM-5908) with incident_date 2026-12-22 after "Yes.", said the claim number twice and hung up herself. The year fix from call 15 works by voice.
 - The caller reported hearing the policy number as 100111. The log shows 100101 at every step, including the text sent to the voice.
 - Change after the call: policy digits are now written with commas, so the voice pauses between them.
+
+## Call 17: second 60 second recording attempt
+
+Execution 47c5e787-3404-4451-b1ca-e59f2185a1e6, 23 Dec 2026, 13:35, 1m 26s, $0.083. Result: **FAIL**, she went silent after the yes. No claim was filed.
+
+- Bolna heard "Yesterday, a bike hit me from behind" as Hindi, so the read-back came in Hindi.
+- The caller said "Yes, please register it." in English. Bolna switched back to English, cancelled the reply in progress, said "Sure." and never asked the model again. The log ends there and the caller hung up.
+- The birth year was also heard as "nineteen eight", so the first check used 1988 and failed. The second check, with 1980, passed.
+- Not fixed. The language switch is a Bolna setting ("requested or auto detected").
