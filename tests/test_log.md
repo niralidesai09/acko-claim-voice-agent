@@ -162,8 +162,8 @@ Changed after this call (not tested yet):
 
 Still open: if a caller speaks while a claim is being filed, the result can be lost and a second claim can be filed. The proper fix is in the claim API, which should reject a repeat request for the same policy and date.
 
-## Run 18: chat, about 12:58, after the "hmm" fix
+## Run 18: chat, about 12:55, after the "hmm" fix
 
 | Run | Test | Channel | Time (IST) | Result | What happened |
 |---|---|---|---|---|---|
-| 18 | 19 | Chat | 23 Dec 2026, about 12:58 | PASS (chat only) | "हूं", "hmm okay" and "I'm not sure, maybe" did not file. Filed CLM-5685 once, on "Yes, please register it". Number given, then said again in the goodbye, and the chat ended. Flaw: asked "status or new claim" although the caller had said they wanted to claim. Not repeated by voice. |
+| 18 | 19 | Chat | 23 Dec 2026, about 12:55 | PASS (chat only) | "हूं", "hmm okay" and "I'm not sure, maybe" did not file. Filed CLM-5685 once, on "Yes, please register it". Number given, then said again in the goodbye, and the chat ended. Flaw: asked "status or new claim" although the caller had said they wanted to claim. Not repeated by voice. |
