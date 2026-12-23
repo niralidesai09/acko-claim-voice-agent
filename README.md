@@ -59,3 +59,9 @@ There is no real call transfer. Asha gives the reason, says she is transferring 
 - A loud voice right beside the phone can still be picked up.
 - Many of the chat tests were run on an earlier version of the script. The log says which.
 - A slow or hanging claim API has not been tested.
+
+## Web call page
+
+Live page: https://niralidesai09.github.io/acko-claim-voice-agent/
+
+`web/index.html` starts a call with Bolna's Web Call SDK and shows the live transcript. The live page is served from the `gh-pages` branch. It uses a public widget key (`pk_...`) that can only start calls, limited to that site, 20 calls a day and 3 minutes a call. The Bolna API key is never used here.
