@@ -1,0 +1,59 @@
+# Asha: a motor claim voice agent for Acko
+
+Asha answers Acko's motor claim line. She checks who is calling, files a new claim or gives a claim's status, and hands off when a person is needed. She speaks English, Hindi and Hinglish.
+
+Mesa case study by Nirali Desai, Section B. Not affiliated with Acko. All policies and claims are test data.
+
+## How it works
+
+```mermaid
+flowchart TD
+    A[Caller] --> B[Speech to text<br/>Deepgram nova-3 for English, Bolna Syl for Hindi]
+    B --> C[Language check on each sentence<br/>Bolna]
+    C --> D[Asha's script<br/>Gemini 2.5 Flash]
+    D -->|verify_policy| E[(Class claim API)]
+    D -->|get_claim_status| E
+    D -->|file_claim| E
+    E --> D
+    D --> F[Text to speech<br/>ElevenLabs Flash v2.5]
+    F --> A
+    D -->|end_call| G[Hang up]
+```
+
+## A call, step by step
+
+1. **Safety.** If anyone is hurt, Asha says to call 112, says she is transferring, and ends the call.
+2. **Identity.** Policy number and date of birth, checked with `verify_policy`. She shares nothing until it passes. After two wrong tries she hands off.
+3. **Status.** `get_claim_status`, then the next step, the visit slot and any missing papers.
+4. **New claim.** She asks what happened and when, reads it back, and files with `file_claim` only after a clear yes. "Maybe" does not count.
+
+## The handoff is simulated
+
+There is no real call transfer. Asha gives the reason, says she is transferring the call to a colleague, and hangs up.
+
+## Files
+
+| Path | What it is |
+|---|---|
+| `prompt/system_prompt.md` | Script, English spoken lines |
+| `prompt/system_prompt_hindi.md` | Same script, Hindi spoken lines. This is the one pasted into Bolna, which makes the English version from it |
+| `prompt/hangup_prompt.md` | When to end the call |
+| `tools/*.json` | The three API tools, with no key inside |
+| `tests/eval_set.csv` | Test cases, pass rules and results |
+| `tests/test_log.md` | Every chat run and voice call, including the failures |
+| `docs/` | Pitch deck and eval set as files |
+
+## Set it up
+
+1. In Bolna, create an agent with English and Hindi.
+2. Paste `prompt/system_prompt_hindi.md` into the Hindi tab and `prompt/hangup_prompt.md` into "Hangup using a prompt".
+3. Add the three tools from `tools/` and enter your own API key in Bolna. Never commit a key.
+4. In Languages & Voice, fill the "Hand-in message" for both languages. If it is empty, Bolna says it is connecting the caller to someone else.
+5. In Calling, turn on noise cancellation and set ambient noise to None.
+
+## Known limits
+
+- The handoff does not reach a person.
+- A loud voice right beside the phone can still be picked up.
+- Many of the chat tests were run on an earlier version of the script. The log says which.
+- A slow or hanging claim API has not been tested.
